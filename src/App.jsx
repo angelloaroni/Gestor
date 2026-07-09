@@ -46,13 +46,14 @@ const tareasIniciales = [
     }
 ]
 function App() {
+  const [tareasCompletadas, setTareasCompletadas] = useState(0)
   const [count, setCount] = useState(0)
   //actualizacion de tareas
   const [tareas, setTareas] = useState(tareasIniciales)
   return (
     <>
       <Header />
-      <ContenedorTareas tareas = {tareas} setTareas = {setTareas}/>
+      <ContenedorTareas tareas = {tareas} setTareas = {setTareas} completadas = {tareasCompletadas}/>
       <SideBar cantidadTareas = {tareas.length}/>
     </>
   )

@@ -2,7 +2,7 @@ import React from "react";
 import {useState, useEffect} from "react";
 import "./SideBar.css";
 
-const SideBar = (cantidadTareas) =>{
+const SideBar = ({cantidadTareas}) =>{
     //para la hora
     const [hora, setHora] = useState(new Date().toLocaleTimeString());
 
