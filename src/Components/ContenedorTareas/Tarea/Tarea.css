@@ -1,0 +1,30 @@
+.fondoTarea {
+    width: 100%;
+    min-height: 92px;
+    background: linear-gradient(135deg, #f8efe2 0%, #e9d8c3 100%);
+    border: 1px solid #8b5e3c;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    color: #4a3423;
+    font-family: Georgia, 'Times New Roman', serif;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: flex-start;
+}
+
+.contenidoTarea {
+    width: 100%;
+}
+
+.contenidoTarea h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.contenidoTarea p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
