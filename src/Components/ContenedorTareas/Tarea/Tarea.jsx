@@ -1,11 +1,12 @@
 import './Tarea.css'
 
-const Tarea = ({ nombreTarea, descripcionTarea, fechaTarea, prioridadTarea, setTareas, tareasCompletadas}) => {
-    const aumentarCompletadas = ()=>{
-        setTareas(tareasCompletadas+1);
+const Tarea = ({ nombreTarea, descripcionTarea, fechaTarea, prioridadTarea, tareaCompletada, setTareaCompletada}) => {
+    
+    const aumentarCompletadas =()=>{
+        setTareaCompletada(tareaCompletada + 1);
     }
-
     return (
+        
         <>
         <div className="tareaFila">
             <div className="fondoTarea">

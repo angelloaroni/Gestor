@@ -7,7 +7,7 @@ import Tarea from './Tarea/Tarea'
 // Cantidad de tareas visibles antes de necesitar scroll
 const TAREAS_VISIBLES = 5
 
-const ContenedorTareas = ({tareas, setTareas, tareasCompletadas}) => {
+const ContenedorTareas = ({tareas, setTareas, tareasCompletadas, setTareasCompletadas}) => {
     
     const scrollRef = useRef(null)
     const [hayMasAbajo, setHayMasAbajo] = useState(tareas.length > TAREAS_VISIBLES)
@@ -43,8 +43,9 @@ const ContenedorTareas = ({tareas, setTareas, tareasCompletadas}) => {
                         descripcionTarea={tarea.descripcionTarea}
                         fechaTarea={tarea.fechaTarea}
                         prioridadTarea={tarea.prioridadTarea}
-                        setTareas={setTareas}
                         tareasCompletadas={tareasCompletadas}
+                        setTareasCompletadas={setTareasCompletadas}
+                        
                     />
                 ))}
             </div>

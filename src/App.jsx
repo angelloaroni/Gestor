@@ -53,8 +53,8 @@ function App() {
   return (
     <>
       <Header />
-      <ContenedorTareas tareas = {tareas} setTareas = {setTareas} completadas = {tareasCompletadas}/>
-      <SideBar cantidadTareas = {tareas.length}/>
+      <ContenedorTareas tareas = {tareas} setTareas = {setTareas} completadas = {tareasCompletadas} setCompletadas = {setTareasCompletadas}/>
+      <SideBar cantidadTareas = {tareas.length, tareasCompletadas}/>
     </>
   )
 }

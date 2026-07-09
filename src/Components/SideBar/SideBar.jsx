@@ -2,7 +2,7 @@ import React from "react";
 import {useState, useEffect} from "react";
 import "./SideBar.css";
 
-const SideBar = ({cantidadTareas}) =>{
+const SideBar = ({cantidadTareas, tareasCompletadas}) =>{
     //para la hora
     const [hora, setHora] = useState(new Date().toLocaleTimeString());
 
@@ -20,7 +20,7 @@ const SideBar = ({cantidadTareas}) =>{
                 </div>
                 <div className = "statsContainer">
                     <p>Tareas Pendientes: {cantidadTareas}</p>
-                    <p>Tareas Completadas: </p>
+                    <p>Tareas Completadas: {tareasCompletadas} </p>
                 </div>
                 <div className = "divisor">
 
