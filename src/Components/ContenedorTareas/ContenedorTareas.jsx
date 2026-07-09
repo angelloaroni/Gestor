@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import './ContenedorTareas.css'
 import Tarea from './Tarea/Tarea'
 
@@ -40,24 +40,63 @@ const tareasIniciales = [
         prioridadTarea: 'Baja'
     }
 ]
+const cantidadTareas = tareasIniciales.length;
+
+// Cantidad de tareas visibles antes de necesitar scroll
+const TAREAS_VISIBLES = 5
 
 const ContenedorTareas = () => {
     //actualizacion de tareas
     const [tareas, setTareas] = useState(tareasIniciales)
     
+
+    const scrollRef = useRef(null)
+
+    const [hayMasAbajo, setHayMasAbajo] = useState(tareas.length > TAREAS_VISIBLES)
+
+    const revisarScroll = useCallback(() => {
+        const el = scrollRef.current
+        if (!el) return
+
+        if (tareas.length <= TAREAS_VISIBLES) {
+            setHayMasAbajo(false)
+            return
+        }
+
+        const margen = 4 
+        const llegoAlFinal = el.scrollTop + el.clientHeight >= el.scrollHeight - margen
+        setHayMasAbajo(!llegoAlFinal)
+    }, [tareas.length])
+
+    useEffect(() => {
+        revisarScroll()
+    }, [tareas, revisarScroll])
+
     return (
-        <div className="contenedorTareas">
-            {tareas.map((tarea, index) => (
-                <Tarea
-                    key={index}
-                    nombreTarea={tarea.nombreTarea}
-                    descripcionTarea={tarea.descripcionTarea}
-                    fechaTarea={tarea.fechaTarea}
-                    prioridadTarea={tarea.prioridadTarea}
-                />
-            ))}
+        <div className="contenedorTareasWrapper">
+            <div
+                className="contenedorTareas"
+                ref={scrollRef}
+                onScroll={revisarScroll}
+            >
+                {tareas.map((tarea, index) => (
+                    <Tarea
+                        key={index}
+                        nombreTarea={tarea.nombreTarea}
+                        descripcionTarea={tarea.descripcionTarea}
+                        fechaTarea={tarea.fechaTarea}
+                        prioridadTarea={tarea.prioridadTarea}
+                    />
+                ))}
+            </div>
+
+            {hayMasAbajo && (
+                <div className="indicadorScroll" aria-hidden="true">
+                    <span className="flechaScroll">⌄</span>
+                </div>
+            )}
         </div>
     )
 }
 
-export default ContenedorTareas
+export default {ContenedorTareas, cantidadTareas};

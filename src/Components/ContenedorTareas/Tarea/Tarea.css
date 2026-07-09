@@ -1,6 +1,22 @@
-.fondoTarea {
+.tareaFila {
     width: 100%;
+    /* IMPORTANTE: esta regla es la que antes estaba en .fondoTarea.
+       Ahora .tareaFila es el hijo directo de .contenedorTareas (flex column),
+       así que es ella la que debe ocupar 1/5 del alto disponible para que
+       la funcionalidad de "5 tareas visibles + scroll" se siga cumpliendo. */
+    flex: 0 0 calc((100% - 48px) / 5);
     min-height: 92px;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.fondoTarea {
+    /* ocupa el espacio restante de la fila (el resto se lo llevan los botones) */
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
     background: linear-gradient(135deg, #f8efe2 0%, #e9d8c3 100%);
     border: 1px solid #8b5e3c;
     border-radius: 16px;
@@ -11,6 +27,7 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
     display: flex;
     align-items: flex-start;
+    overflow: hidden;
 }
 
 .contenidoTarea {
@@ -19,12 +36,42 @@
 
 .contenidoTarea h1 {
     margin: 0 0 8px 0;
-    font-size: 1.05rem;
+    font-size: 1.55rem;
     font-weight: bold;
 }
 
 .contenidoTarea p {
     margin: 4px 0;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.3;
+}
+
+.botonesTarea {
+    flex: 0 0 140px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.botonesTarea button {
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #4a3423;
+    cursor: pointer;
+}
+
+#botonCompletar{
+    background-color: rgb(31, 221, 31);
+}
+#botonEditar{
+    background-color: rgb(241, 213, 53);
+}
+#botonEliminar{
+    background-color: rgb(241, 53, 53);
 }

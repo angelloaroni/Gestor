@@ -1,0 +1,31 @@
+.sideBarContainer {
+    position: fixed;
+    top: 120px;
+    right: 20px;
+    width: 32%;
+    min-width: 260px;
+    height: calc(100vh - 150px);
+    min-height: 560px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4e9d8;
+    border: 2px solid #8b5e3c;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    color: #4b3220;
+}
+
+.horaContainer {
+    width: 100%;
+    text-align: center;
+}
+
+.horaContainer h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    font-weight: 700;
+}

@@ -5,6 +5,8 @@ import heroImg from './assets/hero.png'
 import Header from './Components/Header/Header.jsx'
 import ContenedorTareas from './Components/ContenedorTareas//ContenedorTareas.jsx'
 import './App.css'
+import SideBar from './Components/SideBar/SideBar.jsx'
+
 
 function App() {
   const [count, setCount] = useState(0)
@@ -13,6 +15,7 @@ function App() {
     <>
       <Header />
       <ContenedorTareas />
+      <SideBar />
     </>
   )
 }
