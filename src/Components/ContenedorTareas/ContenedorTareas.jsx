@@ -2,52 +2,12 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import './ContenedorTareas.css'
 import Tarea from './Tarea/Tarea'
 
-const tareasIniciales = [
-    {
-        nombreTarea: 'Estudiar React',
-        descripcionTarea: 'Repasar props y componentes',
-        fechaTarea: '2026-07-10',
-        prioridadTarea: 'Alta'
-    },
-    {
-        nombreTarea: 'Hacer ejercicio',
-        descripcionTarea: '30 minutos de caminata',
-        fechaTarea: '2026-07-09',
-        prioridadTarea: 'Media'
-    },
-    {
-        nombreTarea: 'Limpiar el cuarto',
-        descripcionTarea: 'Organizar escritorio y ropa',
-        fechaTarea: '2026-07-11',
-        prioridadTarea: 'Baja'
-    },
-    {
-        nombreTarea: 'Arreglar la pc',
-        descripcionTarea: 'Organizar escritorio y ropa',
-        fechaTarea: '2026-07-11',
-        prioridadTarea: 'Baja'
-    },
-    {
-        nombreTarea: 'Comprar nuevos audífonos',
-        descripcionTarea: 'Organizar escritorio y ropa',
-        fechaTarea: '2026-07-11',
-        prioridadTarea: 'Baja'
-    },
-    {
-        nombreTarea: 'Formatear el disco duro',
-        descripcionTarea: 'Organizar escritorio y ropa',
-        fechaTarea: '2026-07-11',
-        prioridadTarea: 'Baja'
-    }
-]
-const cantidadTareas = tareasIniciales.length;
+
 
 // Cantidad de tareas visibles antes de necesitar scroll
 const TAREAS_VISIBLES = 5
 
-const ContenedorTareas = () => {
-    //actualizacion de tareas
-    const [tareas, setTareas] = useState(tareasIniciales)
+const ContenedorTareas = ({tareas, setTareas}) => {
     
 
     const scrollRef = useRef(null)
@@ -99,4 +59,4 @@ const ContenedorTareas = () => {
     )
 }
 
-export default {ContenedorTareas, cantidadTareas};
+export default ContenedorTareas

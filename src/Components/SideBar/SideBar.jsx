@@ -1,10 +1,8 @@
 import React from "react";
 import {useState, useEffect} from "react";
-import contenedorTareas from '../ContenedorTareas/ContenedorTareas.jsx';
 import "./SideBar.css";
 
-const SideBar = () =>{
-    const cantidadTareas = contenedorTareas.cantidadTareas();
+const SideBar = (cantidadTareas) =>{
     //para la hora
     const [hora, setHora] = useState(new Date().toLocaleTimeString());
 
@@ -13,7 +11,7 @@ const SideBar = () =>{
             setHora(new Date().toLocaleTimeString());
         },1000);
     },[]);
-
+    
     return (
         <>
             <div className = "sideBarContainer">
